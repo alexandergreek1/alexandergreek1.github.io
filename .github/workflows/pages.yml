@@ -21,8 +21,8 @@ jobs:
       - name: Unpack site
         run: |
           mkdir -p _site
-          for z in *.zip; do unzip -o "$z" -d _site; done
-          rm -rf _site/admin _site/studio-georgia
+          unzip -o site.zip -d _site
+          rm -rf _site/admin _site/studio-georgia _site/studio
           ls -la _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
